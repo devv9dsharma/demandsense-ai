@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>DemandSense AI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="DemandSense AI home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>DemandSense<span class="brand-ai"> AI</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="?view=forecast" data-view="forecast" aria-current="page"><span class="nav-icon forecast-icon" aria-hidden="true">∿</span>Demand forecast</a>
+        <a href="?view=inventory" data-view="inventory"><span class="nav-icon inventory-icon" aria-hidden="true">▤</span>Inventory policies</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div><strong>Synthetic retail</strong><small id="dataset-context">Local CPU backtest</small></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span class="breadcrumb">Workspace <b aria-hidden="true">/</b> <strong id="breadcrumb">Demand forecast</strong></span>
+        <span class="run-label" id="run-label">Loading local run</span>
+      </header>
+      <main id="main">
+        <div id="loading" role="status">Loading the local evaluation…</div>
+        <div id="error" role="alert" hidden></div>
+        <div id="content" hidden>
+          <div class="page-heading">
+            <div><h1 id="title">Demand forecast</h1><p id="subtitle"></p></div>
+            <div class="filters" aria-label="Series filters">
+              <label>Store<select id="store"></select></label>
+              <label>SKU<select id="sku"></select></label>
+              <label id="week-filter">Forecast week<select id="week"></select></label>
+            </div>
+          </div>
+          <section class="metrics" id="metrics" aria-label="Evaluation metrics"></section>
+          <div class="chart-grid">
+            <section class="card chart-card" aria-labelledby="chart-title">
+              <div class="card-heading"><div><h2 id="chart-title"></h2><p id="chart-subtitle"></p></div><span id="chart-context" class="pill"></span></div>
+              <div id="legend" class="legend" aria-hidden="true"></div>
+              <canvas id="chart" role="img"></canvas>
+            </section>
+            <section class="card detail-card" aria-labelledby="detail-title">
+              <h2 id="detail-title"></h2><p id="detail-subtitle"></p><dl id="details"></dl>
+            </section>
+          </div>
+          <section class="card table-card" aria-labelledby="table-title">
+            <div class="card-heading"><div><h2 id="table-title"></h2><p id="table-subtitle"></p></div><span id="table-context" class="pill"></span></div>
+            <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+          </section>
+          <details id="ledger-card" class="card ledger-card" hidden>
+            <summary>Daily inventory ledger for selected SKU</summary>
+            <div class="table-wrap"><table><thead id="ledger-head"></thead><tbody id="ledger-body"></tbody></table></div>
+          </details>
+          <p id="footnote" class="footnote"></p>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

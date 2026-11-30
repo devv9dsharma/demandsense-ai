@@ -1,0 +1,236 @@
+{
+  "artifacts": {
+    "calibration.csv": {
+      "bytes": 192841,
+      "sha256": "10b6b035b522c2c829e0485b82d639d0b9b504aa39d670a1c041c747a32625f7"
+    },
+    "dashboard.json": {
+      "bytes": 3977524,
+      "sha256": "073f68bae760af911d881dc341dd532d93bafdfea5c92e0e35cc49519419aba2"
+    },
+    "folds.json": {
+      "bytes": 3019,
+      "sha256": "d769c2741184af01c7fb68ade07b5fdf71a077a39b602d960ce9e55ae19898a1"
+    },
+    "forecasts.csv": {
+      "bytes": 360770,
+      "sha256": "93c399527b12546cf806886d3cc5417fe28ab8f093d1abc51cc0497556e43754"
+    },
+    "inventory.csv": {
+      "bytes": 880838,
+      "sha256": "42c60d9b8ac77a5444ac5ef65130a439aa15c23192ffa50676816a67859d45e8"
+    },
+    "summary.json": {
+      "bytes": 2001,
+      "sha256": "d17b9dfbca5f0a82fee1691239a75e69e28a4b93dab22b717ad3b0189dc16dec"
+    }
+  },
+  "command": [
+    "python",
+    "-m",
+    "demandsense",
+    "evaluate",
+    "--input",
+    "<fixture.csv>",
+    "--output",
+    "<run-store>",
+    "--calibration-folds",
+    "4",
+    "--evaluation-folds",
+    "8",
+    "--lead",
+    "3",
+    "--quantile",
+    "0.9",
+    "--holding",
+    "0.25",
+    "--shortage",
+    "3.0"
+  ],
+  "config": {
+    "calibration_folds": 4,
+    "evaluation_folds": 8,
+    "holding": 0.25,
+    "lead": 3,
+    "quantile": 0.9,
+    "shortage": 3.0
+  },
+  "forecast_baseline": "seasonal_naive: observed sales for the matching weekday one week earlier",
+  "input": {
+    "bytes": 927722,
+    "provenance": {
+      "config": {
+        "days": 280,
+        "seed": 41,
+        "skus": 20,
+        "stores": 5
+      },
+      "end": "2024-10-06",
+      "generator": "demandsense-synthetic-v1",
+      "rows": 28000,
+      "schema": {
+        "available_units": "nonnegative units",
+        "date": "ISO date",
+        "latent_demand": "nonnegative units",
+        "promotion": "0 or 1",
+        "sales": "nonnegative units",
+        "sku": "SKU ID",
+        "store": "store ID"
+      },
+      "sha256": "466484788abebb00c7a914cea9bf7e5baad0f4c0cefbe1bb2e1e95cd40bb12d0",
+      "source": "Original synthetic data. No third-party records.",
+      "start": "2024-01-01"
+    },
+    "sha256": "466484788abebb00c7a914cea9bf7e5baad0f4c0cefbe1bb2e1e95cd40bb12d0"
+  },
+  "model": {
+    "features": [
+      "ahead",
+      "weekday_sin",
+      "weekday_cos",
+      "promotion",
+      "last_sale",
+      "lag_7",
+      "lag_14",
+      "lag_28",
+      "same_weekday_sale",
+      "mean_7",
+      "mean_28",
+      "std_28",
+      "zero_fraction_28"
+    ],
+    "name": "HistGradientBoostingRegressor",
+    "parameters": {
+      "early_stopping": false,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "max_iter": 80,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "random_state": 17
+    }
+  },
+  "observed_results": {
+    "calibration_start": "2024-07-15",
+    "censored_evaluation_days": 1068,
+    "config": {
+      "calibration_folds": 4,
+      "evaluation_folds": 8,
+      "holding": 0.25,
+      "lead": 3,
+      "quantile": 0.9,
+      "shortage": 3.0
+    },
+    "evaluation_end": "2024-10-06",
+    "evaluation_start": "2024-08-12",
+    "forecast": {
+      "latent_demand": {
+        "hist_gradient_boosting": {
+          "absolute_error": 30944.731230220386,
+          "actual_units": 93049,
+          "mae": 5.525844862539355,
+          "observations": 5600,
+          "wape": 0.3325638236866639
+        },
+        "seasonal_naive": {
+          "absolute_error": 46554.0,
+          "actual_units": 93049,
+          "mae": 8.313214285714286,
+          "observations": 5600,
+          "wape": 0.5003170372599383
+        }
+      },
+      "observed_sales": {
+        "hist_gradient_boosting": {
+          "absolute_error": 31910.389857503018,
+          "actual_units": 81465,
+          "mae": 5.698283903125539,
+          "observations": 5600,
+          "wape": 0.3917067434788316
+        },
+        "seasonal_naive": {
+          "absolute_error": 46578.0,
+          "actual_units": 81465,
+          "mae": 8.3175,
+          "observations": 5600,
+          "wape": 0.5717547412999447
+        }
+      }
+    },
+    "horizon_days": 7,
+    "input_end": "2024-10-06",
+    "input_rows": 28000,
+    "input_start": "2024-01-01",
+    "inventory": {
+      "fixed_reorder_point": {
+        "arrivals": 91237,
+        "cost": 78419.5,
+        "demand": 93049,
+        "fill_rate": 0.974862706745908,
+        "fulfilled": 90710,
+        "holding_cost": 71402.5,
+        "ordered": 94547,
+        "shortage": 2339,
+        "shortage_cost": 7017.0,
+        "unit_days_held": 285610
+      },
+      "forecast_order_up_to": {
+        "arrivals": 84687,
+        "cost": 33189.5,
+        "demand": 93049,
+        "fill_rate": 0.9450719513374674,
+        "fulfilled": 87938,
+        "holding_cost": 17856.5,
+        "ordered": 87304,
+        "shortage": 5111,
+        "shortage_cost": 15333.0,
+        "unit_days_held": 71426
+      }
+    },
+    "residuals_per_series": 26,
+    "series": 100
+  },
+  "policy_baseline": "fixed_reorder_point: pre-evaluation lead-sales quantile and median weekly batch",
+  "run_id": "063ade84a8f4001bfa758afd",
+  "runtime": {
+    "architecture": "arm64",
+    "compute_threads": 1,
+    "dependencies": {
+      "Pygments": "2.21.0",
+      "cloudpickle": "3.1.3",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "packaging": "26.4",
+      "pandas": "2.3.3",
+      "pluggy": "1.7.0",
+      "pytest": "8.4.2",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    },
+    "os": "Darwin",
+    "python": "3.11.15"
+  },
+  "schema_version": 1,
+  "source_files": {
+    "Makefile": "4367e61bdba5501e5bbdf88fbbeebc07281f75e332cbdbb6072e89b28b9c2aea",
+    "dashboard/app.js": "42c2d9f22e0e4b73c2055993e1964a2972331adecbe33f8ae11e2fba86a7e79d",
+    "dashboard/index.html": "b6cd3ab76563cb42d359434cba2a31eb3a8a6f6c135f59996d0bd29c2efd870e",
+    "dashboard/styles.css": "f0f08bd0d2b05e8a069b81bd7545540984fd0c3c1ec12bd32f7464b076a47151",
+    "demandsense/__init__.py": "da5d13d9da4cdd6c81bf745d9bd4e32ef0b9300ad615b47cabecb4fbec2e5bf7",
+    "demandsense/__main__.py": "d4322a8ed57bb6b0541dc5f6cb741b966d288c53dc49eae301f9304a04bf3cd3",
+    "demandsense/dataset.py": "f9e1b42f1c58e9d184cd609f9b68be4d89393261ed999c85953bec9e5d4823cd",
+    "demandsense/evaluation.py": "ab5620f5722a4eeaedcd62c186008561f03ae8ed7b384211f48be08193323a49",
+    "demandsense/forecast.py": "94c70645003b971b1abec613ce82068088400cda87f84984e9a4e0c3670ae653",
+    "demandsense/inventory.py": "70a959a71eec1384c9ea4d1b9a56e8af3ed7bf4bcd4a40b3107277f481b4415b",
+    "demandsense/io.py": "cc050aeb2ac5ccbd6bf9ae9b01076cc587144137345416cd61a79575483c0612",
+    "demandsense/run.py": "d694e468ef88e418135c9a1dae85c699078aafe3c9d814a9dcecbc498f40cc37",
+    "demandsense/web.py": "5a5cabd78a26edd4ecc75949e2da755a628b00462427388cbcbe8bc4bb27a3d4",
+    "requirements.lock": "19f3a9260b3bdad58215c3eae0b05b041ec8d471f9cff2101870f99e8dcdaa5d"
+  },
+  "source_sha256": "b8f43a96ac74079cfdbb5fc89cce78ccdc6021d1feee73f4683047f247a8761b"
+}

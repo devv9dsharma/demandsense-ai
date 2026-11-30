@@ -1,0 +1,67 @@
+{
+  "demo_http_checks": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/styles.css",
+      "status": 200
+    },
+    {
+      "route": "/app.js",
+      "status": 200
+    },
+    {
+      "route": "/api/run",
+      "status": 200
+    },
+    {
+      "route": "/manifest.json",
+      "status": 404
+    }
+  ],
+  "environment": {
+    "architecture": "arm64",
+    "macos": "26.4.1",
+    "os": "Darwin",
+    "python": "3.11.15"
+  },
+  "file_sha256": {
+    "fixture.csv": "77987d864a1d2e81ba6fa6ba0f87037b917f50b61885c0d67dcb5ab9fd295d86",
+    "fixture.provenance.json": "efb10aa1a3ecd17a89fa6859ce9b8d771ba7d9540f1d6712bd0602b7bafdabe6",
+    "runs/eea079cb74d087c55008edc5/calibration.csv": "01c6c6ce32fcb718c032b85716ead3ef7b24011f74165a32a1b6d185a6cf1012",
+    "runs/eea079cb74d087c55008edc5/dashboard.json": "ff34c49f83b0bb65604141e277ea29d129ac3a4467f1b2d143f34eb27f6873db",
+    "runs/eea079cb74d087c55008edc5/folds.json": "1e3f65b098e2a00ec2978e5976a98d3e6a4e9c81a9e3282679f564acc443ab74",
+    "runs/eea079cb74d087c55008edc5/forecasts.csv": "cca656f93aa352161719f26be4905aea45b079ad82653528fede1279c64e0b28",
+    "runs/eea079cb74d087c55008edc5/inventory.csv": "a45194e26d123ff752f6ba8fe24e9bbbb801323aa308cf5d87cb9a31b81a9962",
+    "runs/eea079cb74d087c55008edc5/manifest.json": "3686282001285a577ca4ab1d546103316bacbd6cf0e5a91a9fb6ad01bf87429d",
+    "runs/eea079cb74d087c55008edc5/summary.json": "7e4f9d48961dc824d4b9c288c384c16c2841c4c35d1d447e628c7250ff6f4710",
+    "runs/latest.json": "746901860a8fde494d28c34a3179647308cf89ff7532602dde6165f4056d6163"
+  },
+  "measurement_scope": "Each make reproduce invocation. Bytes exclude the Python environment and wheels.",
+  "measurement_tool": "/usr/bin/time -l",
+  "measurements": [
+    {
+      "max_rss_bytes": 256999424,
+      "system_seconds": 0.16,
+      "user_seconds": 4.27,
+      "wall_seconds": 4.45
+    },
+    {
+      "max_rss_bytes": 256622592,
+      "system_seconds": 0.16,
+      "user_seconds": 4.3,
+      "wall_seconds": 4.51
+    }
+  ],
+  "outputs_identical": true,
+  "regular_file_bytes": 2971053,
+  "reproduction_count": 2,
+  "resource_budgets": {
+    "generated_bytes": 1000000000,
+    "max_rss_bytes": 2000000000
+  },
+  "run_id": "eea079cb74d087c55008edc5",
+  "threads_per_run": 1
+}

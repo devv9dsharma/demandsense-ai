@@ -1,0 +1,23 @@
+{
+  "run_id": "eea079cb74d087c55008edc5",
+  "browser": "Chrome/158.0.8127.37",
+  "desktop_viewport": [
+    1440,
+    1100
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "sku_filter": "S02 / SKU-004",
+  "tested_week": "2024-07-29",
+  "forecast_days_rendered": 7,
+  "inventory_comparison_rows": 4,
+  "inventory_ledger_days": 56,
+  "mobile_no_horizontal_page_scroll": true,
+  "screenshots_sha256": {
+    "forecast.png": "4813c51b98e075baf71f7bbb1ea99f8679f7644917eb66d9fc7a626d373c8931",
+    "inventory.png": "7a86e151bd9ca924a1c49f327d29b3bd57ccb1fd062827aaa57cafa413547f6b",
+    "mobile.png": "e99d45ad0e678ef497da0cbec8d9305efa2887538a74b96ea08f857290bb558d"
+  }
+}
